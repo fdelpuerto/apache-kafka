@@ -1,0 +1,41 @@
+{
+  "title": "Kafka Replay & Live Consumers",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Consumer Lag (live)",
+      "targets": [
+        {
+          "expr": "kafka_consumer_records_lag_max"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Records Consumed Rate",
+      "targets": [
+        {
+          "expr": "sum(rate(kafka_consumer_fetch_manager_records_consumed_total[1m]))"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Fetch Latency Avg",
+      "targets": [
+        {
+          "expr": "kafka_consumer_fetch_latency_avg"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Replay ETA (s)",
+      "targets": [
+        {
+          "expr": "max(kafka_consumer_records_lag_max) / clamp_max(max(rate(kafka_consumer_fetch_manager_records_consumed_total[1m])),1e9)"
+        }
+      ]
+    }
+  ]
+}

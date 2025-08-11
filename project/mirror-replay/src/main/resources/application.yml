@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: mirror-replay
+  kafka:
+    # TODO(Level 4/14): point to mirrored cluster bootstrap servers
+    bootstrap-servers: ${MIRROR_BOOTSTRAP:localhost:9093}
+    consumer:
+      group-id: orders-mirror-replay
+      auto-offset-reset: earliest

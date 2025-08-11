@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: live-app
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: orders-live
+      auto-offset-reset: latest
+      # TODO(Level 3): switch to MANUAL acks for Exercise 3
+      # properties:
+      #   spring.json.trusted.packages: "*"
+    producer:
+      # properties to tune batching during replays
+      properties:
+        linger.ms: 5
+        batch.size: 32768
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "prometheus,health,info"
+server:
+  port: 8081
+app:
+  topics:
+    orders: orders.v1
+    dlt: orders.v1.DLT

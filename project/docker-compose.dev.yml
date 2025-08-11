@@ -1,0 +1,36 @@
+version: "3.9"
+services:
+  live-app:
+    image: gradle:8.9-jdk21
+    container_name: kp-live-app
+    working_dir: /workspace
+    command: bash -lc "gradle :live-app:bootRun --no-daemon"
+    environment:
+      - KAFKA_BOOTSTRAP=kp-kafka:9092
+      - SPRING_PROFILES_ACTIVE=dev
+    volumes:
+      - ./:/workspace
+      - gradle-cache:/home/gradle/.gradle
+    ports:
+      - "8081:8081"
+    depends_on:
+      - kafka
+
+  replay-app:
+    image: gradle:8.9-jdk21
+    container_name: kp-replay-app
+    working_dir: /workspace
+    command: bash -lc "gradle :replay-app:bootRun --no-daemon"
+    environment:
+      - KAFKA_BOOTSTRAP=kp-kafka:9092
+      - SPRING_PROFILES_ACTIVE=dev
+    volumes:
+      - ./:/workspace
+      - gradle-cache:/home/gradle/.gradle
+    ports:
+      - "8082:8082"
+    depends_on:
+      - kafka
+
+volumes:
+  gradle-cache:

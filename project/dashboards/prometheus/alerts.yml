@@ -1,0 +1,12 @@
+groups:
+  - name: kafka-replay-alerts
+    rules:
+      # If ETA is non-NaN and not decreasing for 10 minutes, fire an alert
+      - alert: ReplayStuckETA
+        expr: replay_eta_seconds > 0 and deriv(replay_eta_seconds[10m]) >= 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Replay ETA is not decreasing"
+          description: "ETA has not decreased over the last 10m. Current ETA: {{ $value }} seconds."

@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: replay-app
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: orders-replay
+      auto-offset-reset: earliest
+server:
+  port: 8082
+app:
+  topics:
+    orders: orders.v1
+    replayOutput: orders.replay-output
+  replay:
+    # TODO(Level 3/9): set ISO timestamp to seek programmatically (e.g., 2025-08-10T00:00:00Z)
+    startTimestamp: ""
